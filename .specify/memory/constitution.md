@@ -1,55 +1,100 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.1.0 → 1.0.0
+- Modified principles: 6 principles added/redefined
+- Added sections: Project Structure, Technology Stack, Feature Requirements, Data Model, Console Interface, Quality Requirements, Git Commits, Constraints, Success Criteria, Deliverables
+- Removed sections: None
+- Templates requiring updates: N/A
+- Follow-up TODOs: None
+-->
+# Todo In-Memory Python Console App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### 1. Spec-Driven Development
+Write specifications before implementation. Store all specs in `/spec_history` folder. Use SpecKit Plus format. Each spec covers one atomic feature.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### 2. Clean Code Standards
+Follow PEP 8. Use type hints. Keep functions under 25 lines. Use meaningful names with minimal comments. Prioritize self-documenting code.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### 3. In-Memory Storage
+Application uses only in-memory storage. Data is not persisted to any external storage. Data is lost on application exit. Simplicity over persistence.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### 4. Console Interface
+Provide a command-line interface only. No GUI or web interface. Focus on terminal-based interaction. Make the UI intuitive and user-friendly.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### 5. Technology Stack
+Use Python 3.13 as the primary language. Use UV package manager. Prefer standard library over external dependencies. Keep the technology stack minimal.
 
-### [PRINCIPLE_6_NAME]
+### 6. Quality Assurance
+Validate all user inputs. Use try-except for error handling. Include docstrings for all functions (Google style). Write unit tests for core logic. Never crash on invalid input.
 
 
-[PRINCIPLE__DESCRIPTION]
+## Project Structure and Constraints
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+The project follows a specific directory structure with dedicated folders for specifications, source code, and documentation. The application is designed as a single-user console application with no persistence, priorities, categories, tags, due dates, or advanced search/filtering capabilities. The focus is on implementing the five core features: Add Task, Delete Task, Update Task, View Task List, and Mark Complete/Incomplete.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Feature Requirements
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+1. Add Task: Create tasks with unique ID (auto-generated), title (required, max 100 chars), description (optional, max 500 chars), auto-timestamp creation, and default incomplete status.
+2. Delete Task: Remove tasks by ID with existence confirmation and clear success/error messages.
+3. Update Task: Modify title/description by ID without changing ID, dates, or status. Input validation required.
+4. View Task List: Display ID, title, status (✓/✗), and date in readable format. Handle empty lists gracefully.
+5. Mark Complete/Incomplete: Toggle completion status by ID, record completion timestamp, and allow toggling back to incomplete.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Data Model
+```python
+Task {
+    id: int | str           # Unique
+    title: str             # Max 100 chars
+    description: str       # Max 500 chars
+    created_at: datetime
+    completed: bool        # Default False
+    completed_at: datetime | None
+}
+```
+
+### Console Interface
+```
+=== Todo Application ===
+1. Add Task
+2. View All Tasks
+3. Update Task
+4. Delete Task
+5. Mark Task Complete/Incomplete
+6. Exit
+```
+
+### Quality Requirements
+- Validate all user inputs
+- Use try-except for error handling
+- Docstrings for all functions (Google style)
+- Unit tests for core logic
+- Never crash on invalid input
+
+### Git Commits
+- Format: `feat:`, `fix:`, `docs:`, `refactor:`
+- Reference spec file
+- Atomic commits
+
+### Constraints
+**Must Have:**
+- All 5 basic features working
+- No persistence (data lost on exit)
+- Single-user only
+
+**Out of Scope:**
+- File persistence
+- Priorities, categories, tags
+- Due dates, reminders
+- Search/filter/sort
+
+## Development Workflow
+
+The development process requires writing specifications before implementation. Each feature must have a corresponding spec stored in `/spec_history` using the SpecKit Plus format. After writing the spec, developers use Qwen Code to generate the code, then review and test the implementation. The spec and code are committed together in atomic commits. This process repeats for each new feature.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution governs all development decisions for the Todo In-Memory Python Console App. All implementations must comply with the core principles and constraints outlined above. Amendments to this constitution require explicit documentation of the changes, their rationale, and impact assessment.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-01-01 | **Last Amended**: 2025-12-31
